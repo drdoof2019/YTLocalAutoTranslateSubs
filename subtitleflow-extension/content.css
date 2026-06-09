@@ -1,0 +1,74 @@
+/* ==========================================================================
+   SubtitleFlow — YouTube Subtitle Overlay Styles
+   ==========================================================================
+
+   Appended to document.body with position:fixed to escape YouTube's
+   complex z-index stacking context.  All critical rules use !important
+   to resist YouTube's style injection.
+   ========================================================================== */
+
+#subtitleflow-overlay {
+  /* Fixed positioning — not constrained by YouTube's player container */
+  position: fixed !important;
+  bottom: 60px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  max-width: 80% !important;
+  padding: 12px 22px !important;
+  background: rgba(0, 0, 0, 0.82) !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  border-radius: 10px !important;
+  letter-spacing: 0.2px !important;
+
+  /* Maximum z-index — renders above YouTube's controls, annotations, overlays */
+  z-index: 2147483647 !important;
+
+  pointer-events: none !important;  /* don't block video controls */
+  user-select: none !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+
+  /* Text readability */
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.8),
+    0 1px 8px rgba(0, 0, 0, 0.4) !important;
+
+  /* Smooth fade transitions — opacity AND subtle scale for polish */
+  opacity: 0 !important;
+  transform: translateX(-50%) scale(0.97) !important;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease !important;
+}
+
+#subtitleflow-overlay.visible {
+  opacity: 1 !important;
+  transform: translateX(-50%) scale(1) !important;
+}
+
+/* ---- Fullscreen mode adjustment ---- */
+@media (display-mode: fullscreen) {
+  #subtitleflow-overlay {
+    bottom: 80px !important;
+    font-size: 24px !important;
+    max-width: 85% !important;
+    padding: 14px 26px !important;
+  }
+}
+
+/* Mobile / small-screen tweak */
+@media (max-width: 640px) {
+  #subtitleflow-overlay {
+    font-size: 17px !important;
+    padding: 10px 16px !important;
+    bottom: 50px !important;
+    max-width: 92% !important;
+  }
+}

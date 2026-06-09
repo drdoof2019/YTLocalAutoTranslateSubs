@@ -1,0 +1,48 @@
+# Python virtual environment
+.env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Hugging Face model cache (if symlinked or copied locally)
+huggingface/
+*.bin
+*.safetensors
+*.onnx
+*.pkl.gz
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Environment files (secrets)
+.envrc
+*.env
+!.env.example
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

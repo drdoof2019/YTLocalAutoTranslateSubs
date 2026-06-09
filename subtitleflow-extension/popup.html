@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubtitleFlow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 SubtitleFlow</h1>
+      <span class="subtitle">Live EN → TR Subtitles</span>
+    </header>
+
+    <section class="settings">
+      <label for="apiUrl">API Endpoint URL</label>
+      <input
+        type="text"
+        id="apiUrl"
+        placeholder="http://127.0.0.1:8000/v1/audio/transcriptions"
+        spellcheck="false"
+      >
+      <button id="saveUrlBtn" class="btn btn-secondary">💾 Save URL</button>
+    </section>
+
+    <section class="controls">
+      <button id="toggleCaptureBtn" class="btn btn-primary" disabled>
+        ▶ Start Capturing
+      </button>
+      <div id="status" class="status idle">
+        <span class="status-dot"></span>
+        <span class="status-text">Idle — open a YouTube video first</span>
+      </div>
+    </section>
+
+    <footer>
+      <small>SubtitleFlow v1.0.0 &middot; Audio is processed locally</small>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

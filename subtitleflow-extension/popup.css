@@ -1,0 +1,169 @@
+/* ==========================================================================
+   SubtitleFlow — Popup Styles
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #00d2ff;
+  letter-spacing: -0.3px;
+}
+
+header .subtitle {
+  font-size: 12px;
+  color: #888;
+}
+
+/* ---- Settings ---- */
+.settings {
+  margin-bottom: 16px;
+}
+
+.settings label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.settings input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 12px;
+  font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.settings input:focus {
+  border-color: #00d2ff;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s, transform 0.1s;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  margin-top: 8px;
+  background: #2a2a4a;
+  color: #ccc;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #3a3a5a;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00e5ff, #4a8be5);
+}
+
+.btn-primary.capturing {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.btn-primary.capturing:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff517c, #ff5b3b);
+}
+
+/* ---- Status ---- */
+.status {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status.idle .status-dot {
+  background: #666;
+}
+
+.status.active .status-dot {
+  background: #00ff88;
+  animation: pulse 1.5s infinite;
+}
+
+.status.error .status-dot {
+  background: #ff416c;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ---- Footer ---- */
+footer {
+  margin-top: 16px;
+  text-align: center;
+  color: #555;
+  font-size: 10px;
+}
